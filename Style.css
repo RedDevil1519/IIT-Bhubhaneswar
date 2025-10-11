@@ -1,136 +1,73 @@
-/* Add these new styles to your existing style.css file */
-
-/* ------------------------- */
-/* --- NEW MODAL STYLES --- */
-/* ------------------------- */
-
-.hidden {
-    display: none !important;
+:root {
+    --bg-color: #101010;
+    --text-color: #EAEAEA;
+    --primary-accent: #FF3B5C;
+    --secondary-accent: #00A3FF;
+    --ui-stroke: rgba(255, 255, 255, 0.2);
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Roboto', sans-serif;
 }
 
-#auth-modal-overlay {
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+#webgl-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+section {
+    min-height: 100vh;
+    padding: 100px 8%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* --- HEADER & NAV STYLES (REVISED & COMPLETE) --- */
+header {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(5px);
-    z-index: 1000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-#auth-modal {
-    position: relative;
-    background: #1a1a2e;
-    border: 1px solid var(--ui-stroke);
-    border-radius: 10px;
-    padding: 2.5rem 3rem;
-    width: 100%;
-    max-width: 400px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-#close-modal-btn {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    background: none;
-    border: none;
-    color: var(--text-color);
-    font-size: 1.5rem;
-    cursor: pointer;
-}
-
-#auth-modal h2 {
-    font-family: var(--font-heading);
-    text-align: center;
-    margin-bottom: 2rem;
-    color: white;
-}
-
-.form-group {
-    margin-bottom: 1.5rem;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.7);
-}
-
-.form-group input {
-    width: 100%;
-    padding: 12px 15px;
-    background: var(--bg-color);
-    border: 1px solid var(--ui-stroke);
-    border-radius: 5px;
-    color: var(--text-color);
-    font-size: 1rem;
-}
-.form-group input:focus {
-    outline: none;
-    border-color: var(--secondary-accent);
-}
-
-.form-btn {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 5px;
-    background: var(--secondary-accent);
-    color: white;
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-.form-btn:hover {
-    background: #008fdd;
-}
-
-.form-error-msg {
-    color: var(--primary-accent);
-    text-align: center;
-    margin-bottom: 1rem;
-    font-size: 0.9rem;
-}
-
-.form-toggle-link {
-    text-align: center;
-    margin-top: 1.5rem;
-    font-size: 0.9rem;
-}
-.form-toggle-link a {
-    color: var(--secondary-accent);
-    text-decoration: none;
-    font-weight: bold;
-}
-
-/* ------------------------------- */
-/* --- NEW ADMIN & MISC STYLES --- */
-/* ------------------------------- */
-/* Note: You will need a simple nav style for this button */
-header {
-    position: fixed;
-    width: 100%;
-    z-index: 100;
-    padding: 1rem 8%;
-}
-nav {
+    padding: 1.5rem 8%;
+    z-index: 100; /* CRITICAL: This puts the header on top of other elements */
     display: flex;
     justify-content: flex-end;
     align-items: center;
 }
+
 nav ul {
     list-style: none;
     display: flex;
+    align-items: center;
     gap: 2rem;
 }
-nav a { color: var(--text-color); text-decoration: none; }
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--secondary-accent);
+}
 
 #admin-login-btn {
     background: none;
@@ -140,22 +77,60 @@ nav a { color: var(--text-color); text-decoration: none; }
     border-radius: 5px;
     cursor: pointer;
     font-family: var(--font-body);
+    font-weight: bold;
+    font-size: 0.9rem;
     transition: all 0.3s ease;
 }
+
 #admin-login-btn:hover {
     background: var(--secondary-accent);
     color: white;
 }
 
-#welcome-toast {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #28a745;
-    color: white;
-    padding: 15px 30px;
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-    z-index: 2000;
-}
+
+/* Hero Section */
+.hero { text-align: center; }
+.hero h1 { font-family: var(--font-heading); font-size: clamp(2.5rem, 8vw, 6rem); font-weight: 900; letter-spacing: -2px; }
+.hero p { font-size: 1.2rem; color: rgba(255, 255, 255, 0.7); margin-top: 1rem; }
+
+/* Showcase Section */
+.showcase { background-color: var(--primary-accent); color: var(--bg-color); }
+.showcase-content { display: grid; grid-template-columns: 1fr 1.5fr; align-items: center; gap: 2rem; width: 100%; }
+.showcase-number { font-family: var(--font-heading); font-weight: 900; font-size: clamp(10rem, 25vw, 20rem); color: rgba(0, 0, 0, 0.1); line-height: 0.8; grid-column: 1 / -1; grid-row: 1 / 2; z-index: 1; text-align: right; }
+.showcase-details { grid-column: 1 / 2; grid-row: 1 / 2; z-index: 2; }
+.showcase-details h2 { font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; }
+.showcase-details p { font-family: var(--font-body); font-size: 1.1rem; margin: 1rem 0 2rem; max-width: 400px; }
+.cta-button { font-family: var(--font-heading); text-decoration: none; color: var(--bg-color); border: 2px solid var(--bg-color); padding: 10px 20px; transition: all 0.3s ease; }
+.cta-button:hover { background-color: var(--bg-color); color: var(--primary-accent); }
+.showcase-image { grid-column: 2 / 3; grid-row: 1 / 2; z-index: 2; clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%); }
+.showcase-image img { width: 100%; height: 60vh; object-fit: cover; display: block; }
+
+/* Stats Section */
+.stats h2 { font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3.5rem); text-align: center; margin-bottom: 3rem; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; width: 100%; }
+.stat-item { border: 1px solid var(--ui-stroke); padding: 2rem; background: rgba(255, 255, 255, 0.02); }
+.stat-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; }
+.stat-header h3 { font-family: var(--font-heading); font-size: 1.2rem; }
+.stat-change { font-weight: bold; }
+.increase { color: #4CAF50; }
+.decrease { color: #F44336; }
+.stat-main-value { font-family: var(--font-heading); font-weight: 900; font-size: clamp(3rem, 6vw, 4.5rem); margin-bottom: 1rem; }
+.stat-bar-container { height: 8px; background-color: rgba(255, 255, 255, 0.1); width: 100%; }
+.stat-bar { height: 100%; width: var(--bar-width); background-color: var(--secondary-accent); transform: scaleX(0); transform-origin: left; }
+
+/* --- MODAL, FORM, & TOAST STYLES --- */
+.hidden { display: none !important; }
+#auth-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); z-index: 1000; display: flex; justify-content: center; align-items: center; }
+#auth-modal { position: relative; background: #1a1a2e; border: 1px solid var(--ui-stroke); border-radius: 10px; padding: 2.5rem 3rem; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+#close-modal-btn { position: absolute; top: 15px; right: 15px; background: none; border: none; color: var(--text-color); font-size: 1.5rem; cursor: pointer; }
+#auth-modal h2 { font-family: var(--font-heading); text-align: center; margin-bottom: 2rem; color: white; }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.7); }
+.form-group input { width: 100%; padding: 12px 15px; background: var(--bg-color); border: 1px solid var(--ui-stroke); border-radius: 5px; color: var(--text-color); font-size: 1rem; }
+.form-group input:focus { outline: none; border-color: var(--secondary-accent); }
+.form-btn { width: 100%; padding: 15px; border: none; border-radius: 5px; background: var(--secondary-accent); color: white; font-family: var(--font-heading); font-size: 1rem; cursor: pointer; transition: background-color 0.3s; }
+.form-btn:hover { background: #008fdd; }
+.form-error-msg { color: var(--primary-accent); text-align: center; margin-bottom: 1rem; font-size: 0.9rem; }
+.form-toggle-link { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; }
+.form-toggle-link a { color: var(--secondary-accent); text-decoration: none; font-weight: bold; }
+#welcome-toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #28a745; color: white; padding: 15px 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); z-index: 2000; }
